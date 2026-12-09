@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import type { Fighter } from '../../sim/Fighter';
 import type { Simulation } from '../../sim/Simulation';
 import { GAME_WIDTH } from '../layout';
-import { COLORS, hex, hpColor, impactStyle, textStyle } from '../theme';
+import { COLORS, displayStyle, hex, hpColor, textStyle } from '../theme';
 import { makePortrait } from '../view/portrait';
 
 const HP_W = 330;
@@ -34,23 +34,23 @@ class SidePanel {
     this.lagHp = f.hp;
 
     const bg = scene.add
-      .rectangle(edge + (dir * 430) / 2, 38, 430, 70, COLORS.panel, 0.92)
-      .setStrokeStyle(1, COLORS.border);
+      .rectangle(edge + (dir * 430) / 2, 38, 430, 70, COLORS.panel)
+      .setStrokeStyle(3, COLORS.border);
     const portrait = makePortrait(scene, portraitX, 38, 56, f.def);
     const origin = dir === 1 ? 0 : 1;
-    const name = scene.add.text(this.x0, 6, f.def.name.toUpperCase(), impactStyle(18)).setOrigin(origin, 0);
+    const name = scene.add.text(this.x0, 6, f.def.name, displayStyle(18)).setOrigin(origin, 0);
     this.formTag = scene.add
-      .text(this.x0 + dir * (name.width + 10), 10, '', textStyle(11, COLORS.ult, { fontStyle: 'bold' }))
+      .text(this.x0 + dir * (name.width + 10), 10, '', textStyle(11, COLORS.ult, { fontStyle: '800' }))
       .setOrigin(origin, 0);
     this.hpText = scene.add
-      .text(this.x0 + dir * (HP_W - 4), 33, '', textStyle(10, 0xffffff, { fontStyle: 'bold' }))
+      .text(this.x0 + dir * (HP_W - 4), 33, '', textStyle(10, COLORS.text, { fontStyle: '800', stroke: hex(COLORS.panel), strokeThickness: 3 }))
       .setOrigin(1 - origin, 0);
     this.bars = scene.add.graphics();
     this.ultLabel = scene.add
-      .text(this.x0 + dir * (HP_W - ULT_W - 6), 54, 'ULT', textStyle(9, COLORS.ult, { fontStyle: 'bold' }))
+      .text(this.x0 + dir * (HP_W - ULT_W - 6), 54, 'ULT', textStyle(9, COLORS.ult, { fontStyle: '800' }))
       .setOrigin(1 - origin, 0.5);
 
-    this.passiveText = scene.add.text(this.x0, 61, '', textStyle(9, COLORS.muted, { fontStyle: 'bold' })).setOrigin(origin, 0.5);
+    this.passiveText = scene.add.text(this.x0, 61, '', textStyle(9, COLORS.muted, { fontStyle: '700' })).setOrigin(origin, 0.5);
 
     parent.add([bg, portrait, name, this.formTag, this.bars, this.hpText, this.ultLabel, this.passiveText]);
   }
@@ -86,10 +86,10 @@ class SidePanel {
 
     // HP
     const hpFrac = f.hp / f.maxHp;
-    g.fillStyle(0x000000, 0.7).fillRect(this.segX(0, HP_W) - 2, 30, HP_W + 4, 18);
-    g.fillStyle(COLORS.hpLag, 0.85).fillRect(this.segX(0, HP_W * (this.lagHp / f.maxHp)), 32, HP_W * (this.lagHp / f.maxHp), 14);
+    g.fillStyle(COLORS.border).fillRect(this.segX(0, HP_W) - 2, 30, HP_W + 4, 18);
+    g.fillStyle(COLORS.well).fillRect(this.segX(0, HP_W), 32, HP_W, 14);
+    g.fillStyle(COLORS.hpLag).fillRect(this.segX(0, HP_W * (this.lagHp / f.maxHp)), 32, HP_W * (this.lagHp / f.maxHp), 14);
     g.fillStyle(hpColor(hpFrac)).fillRect(this.segX(0, HP_W * hpFrac), 32, HP_W * hpFrac, 14);
-    g.fillStyle(0xffffff, 0.18).fillRect(this.segX(0, HP_W * hpFrac), 32, HP_W * hpFrac, 5);
     this.hpText.setText(`${Math.ceil(f.hp)} / ${f.maxHp}`);
 
     // Energy pips
@@ -97,24 +97,26 @@ class SidePanel {
     for (let i = 0; i < PIPS; i++) {
       const fill = Phaser.Math.Clamp((f.energy - i * perPip) / perPip, 0, 1);
       const x = this.segX(i * (PIP_W + PIP_GAP), PIP_W);
-      g.fillStyle(0x000000, 0.7).fillRect(x, 50, PIP_W, 8);
+      g.fillStyle(COLORS.border).fillRect(x, 50, PIP_W, 8);
+      g.fillStyle(COLORS.well).fillRect(x + 1, 51, PIP_W - 2, 6);
       const w = PIP_W * fill;
-      g.fillStyle(fill >= 1 ? COLORS.energy : 0x1f5a99).fillRect(this.dir === 1 ? x : x + PIP_W - w, 50, w, 8);
+      g.fillStyle(COLORS.energy, fill >= 1 ? 1 : 0.45).fillRect(this.dir === 1 ? x + 1 : x + PIP_W - 1 - Math.max(0, w - 2), 51, Math.max(0, w - 2), 6);
     }
 
     // Ultimate meter
     const ultFrac = f.ult / f.maxUlt;
     const ready = ultFrac >= 1;
     const ux = this.segX(HP_W - ULT_W, ULT_W);
-    g.fillStyle(0x000000, 0.7).fillRect(ux, 50, ULT_W, 8);
+    g.fillStyle(COLORS.border).fillRect(ux, 50, ULT_W, 8);
+    g.fillStyle(COLORS.well).fillRect(ux + 1, 51, ULT_W - 2, 6);
     const uw = ULT_W * ultFrac;
     const blink = ready ? 0.65 + Math.sin(this.scene.time.now / 90) * 0.35 : 1;
-    g.fillStyle(COLORS.ult, blink).fillRect(this.dir === 1 ? ux : ux + ULT_W - uw, 50, uw, 8);
+    g.fillStyle(COLORS.ult, blink).fillRect(this.dir === 1 ? ux + 1 : ux + ULT_W - 1 - Math.max(0, uw - 2), 51, Math.max(0, uw - 2), 6);
     this.ultLabel.setText(ready ? 'ULT READY' : 'ULT');
 
     this.passiveText.setText(this.passiveLabel());
     this.formTag.setText(f.form ? f.form.name.toUpperCase() : '');
-    this.formTag.setColor(hex(f.form?.color ?? COLORS.ult));
+    this.formTag.setColor(hex(COLORS.ult));
   }
 }
 
@@ -132,8 +134,8 @@ export class Hud {
     const [left, right] = [0, 1].map((t) => sim.fighters.find((f) => f.team === t)!);
     // Training has no opponent panel (the training panel takes its place) and no clock.
     this.panels = sim.training ? [new SidePanel(scene, left, parent, 1)] : [new SidePanel(scene, left, parent, 1), new SidePanel(scene, right, parent, -1)];
-    const box = scene.add.rectangle(GAME_WIDTH / 2, 30, 64, 46, COLORS.panel).setStrokeStyle(2, COLORS.border);
-    this.timer = scene.add.text(GAME_WIDTH / 2, 30, '99', impactStyle(30)).setOrigin(0.5);
+    const box = scene.add.rectangle(GAME_WIDTH / 2, 30, 64, 46, COLORS.border);
+    this.timer = scene.add.text(GAME_WIDTH / 2, 31, '99', displayStyle(28, COLORS.paper)).setOrigin(0.5);
     parent.add([box, this.timer]);
   }
 
@@ -141,6 +143,6 @@ export class Hud {
     this.panels.forEach((p) => p.update(dt));
     const left = Math.ceil(this.sim.timeLeft);
     this.timer.setText(this.sim.training ? '∞' : String(left));
-    this.timer.setColor(!this.sim.training && left <= 10 ? hex(COLORS.danger) : hex(COLORS.text));
+    this.timer.setColor(!this.sim.training && left <= 10 ? hex(COLORS.hpLag) : hex(COLORS.paper));
   }
 }

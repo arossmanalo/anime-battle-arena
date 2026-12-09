@@ -22,7 +22,7 @@ export function startBattle(parent: HTMLElement, setup: MatchSetup, on: { ready:
     render: { antialias: true },
     // Timer-driven loop: background tabs still tick (about once a second) instead of stopping with requestAnimationFrame.
     fps: { forceSetTimeOut: true },
-    backgroundColor: '#07070d',
+    backgroundColor: '#ece4d2',
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     scene: [BootScene, PreloadScene, BattleScene],
     callbacks: {

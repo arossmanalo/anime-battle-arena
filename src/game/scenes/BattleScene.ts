@@ -8,14 +8,14 @@ import { FLOOR_KEY } from '../assets';
 import { sfx, type Sfx } from '../audio/Sfx';
 import { Announcer } from '../hud/Announcer';
 import { Hud } from '../hud/Hud';
-import { ROLE_COLOR, ROLE_LABEL, TEAM_COLOR, TacticsBar, TeamHud } from '../hud/TeamHud';
+import { ROLE_LABEL, TacticsBar, TeamHud } from '../hud/TeamHud';
 import { mainRole } from '../../sim/roles';
 import { SkillBar } from '../hud/SkillBar';
 import { TrainingHud } from '../hud/TrainingHud';
 import { PlayerController } from '../input/PlayerController';
 import { ARENA_HEIGHT, ARENA_WIDTH, ARENA_X, ARENA_Y, fitCamera, GAME_HEIGHT, GAME_WIDTH, RENDER_SCALE } from '../layout';
 import { TEAM_ARENAS, type MatchResult, type MatchSetup } from '../match';
-import { COLORS, impactStyle, shade, textStyle } from '../theme';
+import { ARENA_COLORS, COLORS, displayStyle, shade, textStyle } from '../theme';
 import { FighterView } from '../view/FighterView';
 import { Vfx, isSelfAura } from '../view/Vfx';
 
@@ -125,7 +125,7 @@ export class BattleScene extends Phaser.Scene {
     this.vfx.setView(this.sim.arena.width, this.sim.arena.height, this.worldScale, this.teamMode);
     for (const f of this.sim.fighters) {
       const role = mainRole(f.def);
-      const teamInfo = this.teamMode ? { color: TEAM_COLOR[f.team], tag: ROLE_LABEL[role], tagColor: ROLE_COLOR[role] } : undefined;
+      const teamInfo = this.teamMode ? { color: ARENA_COLORS.team[f.team], tag: ROLE_LABEL[role], tagColor: ARENA_COLORS.role[role] } : undefined;
       this.views.set(f.uid, new FighterView(this, f, this.fightersLayer, f === this.player, teamInfo));
     }
 
@@ -163,14 +163,14 @@ export class BattleScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-S', () => {
       if (!this.teamMode) return;
       this.speedMult = this.speedMult === 1 ? 2 : this.speedMult === 2 ? 0.5 : 1;
-      this.announcer.banner(`${this.speedMult}x`, COLORS.energy, undefined, 400);
+      this.announcer.banner(`${this.speedMult}x`, ARENA_COLORS.energy, undefined, 400);
     });
     this.input.keyboard?.on('keydown-Q', () => {
       if (this.paused) this.game.events.emit('aba:quit');
     });
 
     this.handleEvents(this.sim.drainEvents()); // intro voice lines
-    this.announcer.banner(this.setup.training ? 'TRAINING' : this.teamMode ? `${this.setup.team!.size} v ${this.setup.team!.size}` : 'READY', COLORS.ult, undefined, 700);
+    this.announcer.banner(this.setup.training ? 'TRAINING' : this.teamMode ? `${this.setup.team!.size} v ${this.setup.team!.size}` : 'READY', ARENA_COLORS.ult, undefined, 700);
     this.time.delayedCall(1100, () => {
       if (!this.setup.training) this.announcer.banner('FIGHT!', 0xff5a3c, undefined, 500);
       this.sfx.play('fight');
@@ -186,7 +186,7 @@ export class BattleScene extends Phaser.Scene {
     kb?.on('keydown-R', () => {
       this.sim.resetTraining();
       hud.reset();
-      this.announcer.banner('RESET', COLORS.energy, undefined, 400);
+      this.announcer.banner('RESET', ARENA_COLORS.energy, undefined, 400);
     });
     kb?.on('keydown-C', () => {
       this.sim.noCooldowns = !this.sim.noCooldowns;
@@ -217,7 +217,7 @@ export class BattleScene extends Phaser.Scene {
     }
     g.lineStyle(2, 0xffffff, 0.08).strokeCircle(this.sim.arena.width / 2, this.sim.arena.height / 2, 70);
     g.lineBetween(this.sim.arena.width / 2, 0, this.sim.arena.width / 2, this.sim.arena.height);
-    g.lineStyle(4, 0x6a7090).strokeRect(0, 0, this.sim.arena.width, this.sim.arena.height);
+    g.lineStyle(6, COLORS.border).strokeRect(0, 0, this.sim.arena.width, this.sim.arena.height);
     this.world.add(g);
   }
 
@@ -225,8 +225,8 @@ export class BattleScene extends Phaser.Scene {
     if (this.ending) return;
     this.paused = !this.paused;
     if (this.paused) {
-      const bg = this.add.rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT, 0x000000, 0.6);
-      const t = this.add.text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 20, 'PAUSED', impactStyle(48)).setOrigin(0.5);
+      const bg = this.add.rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT, COLORS.bg, 0.94);
+      const t = this.add.text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 20, 'Paused', displayStyle(48)).setOrigin(0.5);
       const s = this.add
         .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 30, 'ESC resume   ·   Q quit to menu', textStyle(14, COLORS.muted))
         .setOrigin(0.5);
@@ -447,12 +447,12 @@ export class BattleScene extends Phaser.Scene {
     this.ending = true;
     if (this.controller) this.controller.enabled = false;
     const winner = this.sim.fighters.find((f) => f.team === winnerTeam);
-    this.announcer.banner(reason === 'ko' ? 'K.O.!' : 'TIME UP!', COLORS.danger, undefined, 1000);
+    this.announcer.banner(reason === 'ko' ? 'K.O.!' : 'TIME UP!', ARENA_COLORS.danger, undefined, 1000);
     if (winner) this.cinematic(winner, 0.5, 1400, 1.3);
     this.time.delayedCall(1500, () => {
       const text = winner ? (this.teamMode ? (winnerTeam === 0 ? 'YOUR TEAM WINS' : 'ENEMY TEAM WINS') : `${winner.def.name.toUpperCase()} WINS`) : 'DRAW';
       const sub = winner ? (this.teamMode ? (winnerTeam === 0 ? 'VICTORY' : 'DEFEAT') : winner === this.player ? 'VICTORY' : 'DEFEAT') : undefined;
-      this.announcer.banner(text, winner ? (this.teamMode ? TEAM_COLOR[winnerTeam] : winner.def.color) : COLORS.muted, sub, 1500);
+      this.announcer.banner(text, winner ? (this.teamMode ? ARENA_COLORS.team[winnerTeam] : winner.def.color) : ARENA_COLORS.neutral, sub, 1500);
     });
     this.time.delayedCall(4200, () => {
       const result: MatchResult = {

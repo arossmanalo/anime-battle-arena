@@ -1,24 +1,36 @@
 import type Phaser from 'phaser';
 import { RENDER_SCALE } from './layout';
 
-/** Fonts, colours and text styles shared by every scene. */
-export const FONT_UI = '"Trebuchet MS", "Segoe UI", Arial, sans-serif';
-export const FONT_IMPACT = 'Impact, "Arial Black", "Segoe UI Black", sans-serif';
+/**
+ * Fonts, colours and text styles shared by every scene. The battle is a page of the same weekly issue
+ * as the menus: newsprint around the arena, ink-bordered paper plates for the HUD, the arena itself
+ * as the panel's artwork. The web fonts are loaded by the page before a match starts.
+ */
+export const FONT_UI = 'Archivo, "Helvetica Neue", Arial, sans-serif';
+export const FONT_IMPACT = '"Dela Gothic One", Impact, "Arial Black", sans-serif';
 
 export const COLORS = {
-  bg: 0x0b0b12,
-  panel: 0x161827,
-  panelLight: 0x22253a,
-  border: 0x3a3f5c,
-  text: 0xf2f3f7,
-  muted: 0x9aa0b8,
-  hp: 0x4cd964,
-  hpMid: 0xf2c94c,
-  hpLow: 0xff4d4d,
-  hpLag: 0xffffff,
-  energy: 0x39a0ff,
-  ult: 0xffc23d,
-  danger: 0xff4d4d,
+  /** The newsprint page around the arena. */
+  bg: 0xece4d2,
+  /** HUD plates. */
+  panel: 0xf5efe2,
+  panelLight: 0xf4e04d,
+  /** Ink: plate borders and the arena frame. */
+  border: 0x161412,
+  /** Text on paper. */
+  text: 0x161412,
+  muted: 0x4b453c,
+  /** Text over the arena artwork or a dark overlay. */
+  paper: 0xece4d2,
+  well: 0xe0d6c0,
+  hp: 0x2f8f3e,
+  hpMid: 0xc99a00,
+  hpLow: 0xc81e16,
+  /** The trailing chunk of recent damage. */
+  hpLag: 0xf4e04d,
+  energy: 0x1d4fb8,
+  ult: 0xc81e16,
+  danger: 0xc81e16,
   subtitle: 0xffe066,
 };
 
@@ -49,7 +61,16 @@ export const textStyle = (size: number, color = COLORS.text, extra: Phaser.Types
   ...extra,
 });
 
-export const impactStyle = (size: number, color = COLORS.text, stroke = 0x000000) => ({
+/** Display type set on a paper plate: ink, no outline. */
+export const displayStyle = (size: number, color = COLORS.text) => ({
+  fontFamily: FONT_IMPACT,
+  fontSize: `${size}px`,
+  color: hex(color),
+  resolution: RENDER_SCALE,
+});
+
+/** Display type over the arena: outlined so it reads on any floor or effect. */
+export const impactStyle = (size: number, color = 0xffffff, stroke = 0x000000) => ({
   fontFamily: FONT_IMPACT,
   fontSize: `${size}px`,
   color: hex(color),
@@ -57,3 +78,13 @@ export const impactStyle = (size: number, color = COLORS.text, stroke = 0x000000
   strokeThickness: Math.max(3, Math.round(size / 8)),
   resolution: RENDER_SCALE,
 });
+
+/** Colours for marks drawn over the arena floor and effects, where ink would disappear. */
+export const ARENA_COLORS = {
+  team: [0x5aa9ff, 0xff5a5a] as const,
+  role: { tank: 0x6ea8ff, damage: 0xff6a5a, support: 0x6dff9d } as const,
+  ult: 0xffc23d,
+  energy: 0x39a0ff,
+  danger: 0xff4d4d,
+  neutral: 0xece4d2,
+};

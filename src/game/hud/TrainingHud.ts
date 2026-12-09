@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import type { Fighter } from '../../sim/Fighter';
 import type { Simulation } from '../../sim/Simulation';
 import { GAME_WIDTH } from '../layout';
-import { COLORS, hex, impactStyle, textStyle } from '../theme';
+import { COLORS, displayStyle, hex, textStyle } from '../theme';
 
 /** Seconds of recent damage used for the DPS readout. */
 const DPS_WINDOW = 5;
@@ -27,10 +27,10 @@ export class TrainingHud {
     parent: Phaser.GameObjects.Container,
   ) {
     const x0 = GAME_WIDTH - 10 - PANEL_W;
-    const bg = scene.add.rectangle(x0 + PANEL_W / 2, 38, PANEL_W, 70, COLORS.panel, 0.92).setStrokeStyle(1, COLORS.border);
-    this.title = scene.add.text(x0 + 12, 6, 'TRAINING', impactStyle(18, COLORS.ult));
+    const bg = scene.add.rectangle(x0 + PANEL_W / 2, 38, PANEL_W, 70, COLORS.panel).setStrokeStyle(3, COLORS.border);
+    this.title = scene.add.text(x0 + 12, 6, 'Training', displayStyle(18, COLORS.ult));
     this.last = scene.add.text(x0 + 130, 10, '', textStyle(11, COLORS.muted));
-    this.stats = scene.add.text(x0 + 12, 30, '', textStyle(13, 0xffffff, { fontStyle: 'bold' }));
+    this.stats = scene.add.text(x0 + 12, 30, '', textStyle(13, COLORS.text, { fontStyle: '800' }));
     this.keys = scene.add.text(x0 + 12, 51, '', textStyle(10, COLORS.muted));
     parent.add([bg, this.title, this.last, this.stats, this.keys]);
   }

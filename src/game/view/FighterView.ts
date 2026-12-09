@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import type { Fighter } from '../../sim/Fighter';
 import { ANIM_CONFIG, animKey, fighterSheetKey, type AnimName, FX_PARTS, type AssetManifest } from '../assets';
-import { COLORS, hpColor, impactStyle, shade, textStyle } from '../theme';
+import { ARENA_COLORS, hpColor, impactStyle, shade, textStyle } from '../theme';
 
 const BAR_W = 40;
 /** How long the hit animation holds after taking damage, in seconds. */
@@ -103,7 +103,7 @@ export class FighterView {
     this.marker = scene.add.graphics();
     this.orbs = scene.add.graphics().setBlendMode(Phaser.BlendModes.ADD);
     const tag = scene.add
-      .text(0, this.headY - 13, team ? team.tag : f.def.id === 'dummy' ? 'DUMMY' : isPlayer ? 'YOU' : 'CPU', textStyle(9, team ? team.tagColor : isPlayer ? COLORS.energy : COLORS.danger, { fontStyle: 'bold' }))
+      .text(0, this.headY - 13, team ? team.tag : f.def.id === 'dummy' ? 'DUMMY' : isPlayer ? 'YOU' : 'CPU', textStyle(9, team ? team.tagColor : isPlayer ? ARENA_COLORS.energy : ARENA_COLORS.danger, { fontStyle: 'bold' }))
       .setOrigin(0.5);
     this.status = scene.add.text(0, this.headY - 25, '', textStyle(11, 0xffffff, { fontStyle: 'bold' })).setOrigin(0.5);
 
