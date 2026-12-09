@@ -193,7 +193,7 @@ export function Results() {
   const won = result.winnerTeam === 0;
   const draw = result.winnerTeam === -1;
   const headline = draw ? 'DRAW' : won ? 'VICTORY' : 'DEFEAT';
-  const color = draw ? 'var(--bg-text)' : won ? 'var(--yellow)' : 'var(--red)';
+  const color = draw ? 'var(--ink-2)' : won ? 'var(--red)' : 'var(--ink)';
   const teams = [0, 1];
   const sides = teams.map((t) => result.fighters.filter((f, i) => (f.team ?? i) === t));
   const totals = sides.map(teamTotals);
@@ -228,7 +228,7 @@ export function Results() {
           <div className="win-text">
             <span className="win-label">{won ? 'Your winner' : 'Winner'}</span>
             <h2>{star.name}</h2>
-            {winLine && <p className="win-line">“{winLine}”</p>}
+            {winLine && <p className="win-line balloon">{winLine}</p>}
           </div>
         </section>
       )}

@@ -123,7 +123,7 @@ export function FighterDetail() {
             {def.form?.onDeath && <Tag label="Second life" color="var(--gold-text)" />}
           </div>
           <p className="quote">
-            <span key={quote % lines.length}>“{lines[quote % lines.length]}”</span>
+            <span className="balloon" key={quote % lines.length}>{lines[quote % lines.length]}</span>
           </p>
           <div className="stats">
             {statBars(def).map((s) => (

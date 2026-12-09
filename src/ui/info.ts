@@ -141,3 +141,17 @@ export const AI_LABEL: Record<FighterDef['aiProfile'], string> = {
   balanced: 'All-rounder',
   zoner: 'Zoner',
 };
+
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** The week of the year (1-53), used as this week's issue number. */
+export function issueNumber(now: Date = new Date()): number {
+  const jan1 = new Date(now.getFullYear(), 0, 1);
+  const day = Math.floor((now.getTime() - jan1.getTime()) / (24 * 60 * 60 * 1000));
+  return Math.floor((day + jan1.getDay()) / 7) + 1;
+}
+
+/** This week's cover fighter: rotates through the roster once a week. */
+export function coverFighter(now: Date = new Date()): FighterDef {
+  return ROSTER[Math.floor(now.getTime() / WEEK_MS) % ROSTER.length];
+}
