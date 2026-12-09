@@ -7,7 +7,7 @@ import { makePortrait } from '../view/portrait';
 
 const HP_W = 330;
 const PIPS = 5;
-const PIP_W = 36;
+const PIP_W = 26;
 const PIP_GAP = 4;
 const ULT_W = 120;
 
@@ -50,7 +50,7 @@ class SidePanel {
       .text(this.x0 + dir * (HP_W - ULT_W - 6), 54, 'ULT', textStyle(9, COLORS.ult, { fontStyle: '800' }))
       .setOrigin(1 - origin, 0.5);
 
-    this.passiveText = scene.add.text(this.x0, 61, '', textStyle(9, COLORS.muted, { fontStyle: '700' })).setOrigin(origin, 0.5);
+    this.passiveText = scene.add.text(this.x0, 65, '', textStyle(9, COLORS.muted, { fontStyle: '700' })).setOrigin(origin, 0.5);
 
     parent.add([bg, portrait, name, this.formTag, this.bars, this.hpText, this.ultLabel, this.passiveText]);
   }
