@@ -32,6 +32,8 @@ export const COLORS = {
   ult: 0xc81e16,
   danger: 0xc81e16,
   subtitle: 0xffe066,
+  arenaFloor: 0x221f1b,
+  arenaTone: 0x34302a,
 };
 
 export const hex = (c: number): string => `#${c.toString(16).padStart(6, '0')}`;

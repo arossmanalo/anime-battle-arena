@@ -15,7 +15,7 @@ import { TrainingHud } from '../hud/TrainingHud';
 import { PlayerController } from '../input/PlayerController';
 import { ARENA_HEIGHT, ARENA_WIDTH, ARENA_X, ARENA_Y, fitCamera, GAME_HEIGHT, GAME_WIDTH, RENDER_SCALE } from '../layout';
 import { TEAM_ARENAS, type MatchResult, type MatchSetup } from '../match';
-import { ARENA_COLORS, COLORS, displayStyle, shade, textStyle } from '../theme';
+import { ARENA_COLORS, COLORS, displayStyle, textStyle } from '../theme';
 import { FighterView } from '../view/FighterView';
 import { Vfx, isSelfAura } from '../view/Vfx';
 
@@ -203,19 +203,16 @@ export class BattleScene extends Phaser.Scene {
     }
     const g = this.add.graphics();
     if (!this.textures.exists(FLOOR_KEY)) {
-      g.fillStyle(0x3a3e4c).fillRect(0, 0, this.sim.arena.width, this.sim.arena.height);
-      // Stone tiles with a little deterministic variation.
-      const tile = 46;
-      for (let y = 0; y < this.sim.arena.height; y += tile) {
-        for (let x = 0; x < this.sim.arena.width; x += tile) {
-          const v = ((x * 7 + y * 13) % 5) / 5;
-          const w = Math.min(tile, this.sim.arena.width - x) - 2;
-          const h = Math.min(tile, this.sim.arena.height - y) - 2;
-          g.fillStyle(shade(0x3a3e4c, -0.08 + v * 0.12)).fillRect(x + 1, y + 1, w, h);
-        }
+      // A solid-ink panel with a screentone dot grid: dark enough for the glow effects to read.
+      g.fillStyle(COLORS.arenaFloor).fillRect(0, 0, this.sim.arena.width, this.sim.arena.height);
+      g.fillStyle(COLORS.arenaTone);
+      const step = 12;
+      for (let y = step / 2; y < this.sim.arena.height; y += step) {
+        const offset = (y / step) % 2 < 1 ? 0 : step / 2;
+        for (let x = step / 2 + offset; x < this.sim.arena.width; x += step) g.fillCircle(x, y, 1.6);
       }
     }
-    g.lineStyle(2, 0xffffff, 0.08).strokeCircle(this.sim.arena.width / 2, this.sim.arena.height / 2, 70);
+    g.lineStyle(2, COLORS.paper, 0.14).strokeCircle(this.sim.arena.width / 2, this.sim.arena.height / 2, 70);
     g.lineBetween(this.sim.arena.width / 2, 0, this.sim.arena.width / 2, this.sim.arena.height);
     g.lineStyle(6, COLORS.border).strokeRect(0, 0, this.sim.arena.width, this.sim.arena.height);
     this.world.add(g);

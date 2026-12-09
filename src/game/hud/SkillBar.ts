@@ -65,7 +65,7 @@ export class SkillBar {
         .setOrigin(0.5);
       const cost = scene.add.text(x, Y + SLOT_H / 2 - 9, '', textStyle(10, COLORS.energy, { fontStyle: '700' })).setOrigin(0.5);
       const shadeRect = scene.add.rectangle(x, Y - SLOT_H / 2 + 2, SLOT_W - 6, SLOT_H - 4, COLORS.border, 0.6).setOrigin(0.5, 0);
-      const cd = scene.add.text(x, Y, '', displayStyle(22, COLORS.paper)).setOrigin(0.5);
+      const cd = scene.add.text(x, Y, '', displayStyle(22, COLORS.paper)).setOrigin(0.5).setStroke(hex(COLORS.border), 6);
       parent.add([bg, keyBadge, keyText, name, cost, shadeRect, cd]);
       this.slots.push({ action, bg, name, cost, cd, shade: shadeRect, key });
       x += SLOT_W + GAP;
@@ -130,7 +130,7 @@ export class SkillBar {
       s.shade.setAlpha(cd > 0 ? 0.78 : 0.3);
       s.cd.setText(cd > 0 ? cd.toFixed(cd < 1 ? 1 : 0) : '');
       // Fade the name under the countdown so the two don't collide.
-      s.name.setAlpha(cd > 0 ? 0.25 : 1);
+      s.name.setAlpha(cd > 0 ? 0 : 1);
       const ready = cd <= 0 && affordable && !f.busy && !f.stunned;
       // Ready to press: the slot turns to yellow section paper.
       s.bg.setFillStyle(ready ? COLORS.panelLight : COLORS.panel);
