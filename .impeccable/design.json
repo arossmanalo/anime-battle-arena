@@ -1,0 +1,681 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T03:51:19.418Z",
+  "title": "Design System: Anime Battle Arena",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Newsprint",
+        "canonical": "#ece4d2",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27241c",
+          "#453f33",
+          "#645d4d",
+          "#87806f",
+          "#aba493",
+          "#d0cabb",
+          "#f3eee4"
+        ]
+      },
+      "paper-hi": {
+        "role": "neutral",
+        "displayName": "Bright Paper",
+        "canonical": "#f5efe2",
+        "tonalRamp": [
+          "#0c0b08",
+          "#26241e",
+          "#433f36",
+          "#625d52",
+          "#858074",
+          "#aaa498",
+          "#cfcabf",
+          "#f2eee7"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Aged Paper",
+        "canonical": "#e0d6c0",
+        "tonalRamp": [
+          "#0d0b06",
+          "#282419",
+          "#463f2f",
+          "#655d49",
+          "#887f6b",
+          "#ada48f",
+          "#d2cab8",
+          "#f4eee1"
+        ]
+      },
+      "paper-3": {
+        "role": "neutral",
+        "displayName": "Kraft",
+        "canonical": "#cfc3a8",
+        "tonalRamp": [
+          "#0e0b05",
+          "#292317",
+          "#473f2b",
+          "#675c44",
+          "#8a7f66",
+          "#afa489",
+          "#d4cab3",
+          "#f5eede"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#161412",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#252422",
+          "#413f3d",
+          "#605d5b",
+          "#82807d",
+          "#a7a4a1",
+          "#cccac8",
+          "#f0eeec"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#4b453c",
+        "tonalRamp": [
+          "#0d0b08",
+          "#27231f",
+          "#443f37",
+          "#635d53",
+          "#867f75",
+          "#aaa499",
+          "#d0cac1",
+          "#f2eee7"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#7a7264",
+        "tonalRamp": [
+          "#0d0b08",
+          "#27231c",
+          "#453f34",
+          "#645d4f",
+          "#877f71",
+          "#aca395",
+          "#d1cabd",
+          "#f3eee5"
+        ]
+      },
+      "red": {
+        "role": "primary",
+        "displayName": "Masthead Red",
+        "canonical": "#c81e16",
+        "tonalRamp": [
+          "#1f0000",
+          "#4b0101",
+          "#7d0001",
+          "#b20303",
+          "#e03b2e",
+          "#fe7362",
+          "#feb6aa",
+          "#ffe9e5"
+        ]
+      },
+      "pink": {
+        "role": "secondary",
+        "displayName": "Section Pink",
+        "canonical": "#f2b8c6",
+        "tonalRamp": [
+          "#14070a",
+          "#351b22",
+          "#5a323d",
+          "#7e4d5a",
+          "#a46f7c",
+          "#ca93a1",
+          "#ecbbc7",
+          "#ffe8ed"
+        ]
+      },
+      "yellow": {
+        "role": "secondary",
+        "displayName": "Section Yellow",
+        "canonical": "#f4e04d",
+        "tonalRamp": [
+          "#0e0b00",
+          "#2a2400",
+          "#484102",
+          "#6a5f01",
+          "#908206",
+          "#b9a604",
+          "#ddcd5a",
+          "#fbf1a7"
+        ]
+      },
+      "blue": {
+        "role": "tertiary",
+        "displayName": "Cobalt Ink",
+        "canonical": "#1d4fb8",
+        "tonalRamp": [
+          "#010824",
+          "#051e56",
+          "#0e378e",
+          "#2255be",
+          "#447ae7",
+          "#73a2ff",
+          "#afcbff",
+          "#e7effe"
+        ]
+      },
+      "green": {
+        "role": "tertiary",
+        "displayName": "Forest Ink",
+        "canonical": "#1d7a4a",
+        "tonalRamp": [
+          "#000f05",
+          "#002d16",
+          "#004d2a",
+          "#0b7041",
+          "#3d9462",
+          "#64ba86",
+          "#97deb0",
+          "#ccfddc"
+        ]
+      },
+      "hp": {
+        "role": "tertiary",
+        "displayName": "Health Green",
+        "canonical": "#2f8f3e",
+        "tonalRamp": [
+          "#001002",
+          "#012d09",
+          "#024e15",
+          "#027222",
+          "#389745",
+          "#60bd6a",
+          "#94e099",
+          "#caffcc"
+        ]
+      },
+      "hp-mid": {
+        "role": "tertiary",
+        "displayName": "Ochre",
+        "canonical": "#c99a00",
+        "tonalRamp": [
+          "#100a00",
+          "#2f2201",
+          "#513c00",
+          "#755902",
+          "#a07a06",
+          "#cc9d0b",
+          "#edc567",
+          "#ffedc5"
+        ]
+      },
+      "gold-text": {
+        "role": "tertiary",
+        "displayName": "Dark Gold",
+        "canonical": "#8a5f00",
+        "tonalRamp": [
+          "#120900",
+          "#322001",
+          "#553a03",
+          "#7c5500",
+          "#a37729",
+          "#ca9c51",
+          "#ebc486",
+          "#ffeccf"
+        ]
+      },
+      "arena-floor": {
+        "role": "arena",
+        "displayName": "Arena Ink Floor",
+        "canonical": "#221f1b",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262421",
+          "#423f3b",
+          "#615d58",
+          "#83807b",
+          "#a8a49f",
+          "#cdcac5",
+          "#f0eeeb"
+        ]
+      },
+      "arena-tone": {
+        "role": "arena",
+        "displayName": "Arena Screentone",
+        "canonical": "#34302a",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262420",
+          "#433f3a",
+          "#615d56",
+          "#847f78",
+          "#a9a49c",
+          "#cecac3",
+          "#f1eee9"
+        ]
+      },
+      "arena-team-you": {
+        "role": "arena",
+        "displayName": "Arena Player Blue",
+        "canonical": "#5aa9ff",
+        "tonalRamp": [
+          "#000b1d",
+          "#002448",
+          "#024077",
+          "#015eab",
+          "#3282d5",
+          "#59a8fe",
+          "#a5cefe",
+          "#e3f0ff"
+        ]
+      },
+      "arena-team-foe": {
+        "role": "arena",
+        "displayName": "Arena Foe Red",
+        "canonical": "#ff5a5a",
+        "tonalRamp": [
+          "#1f0001",
+          "#4a0107",
+          "#7c0012",
+          "#b1031f",
+          "#df3a40",
+          "#fe726e",
+          "#feb5af",
+          "#fee9e7"
+        ]
+      },
+      "arena-role-tank": {
+        "role": "arena",
+        "displayName": "Arena Tank Blue",
+        "canonical": "#6ea8ff",
+        "tonalRamp": [
+          "#010a1f",
+          "#05224c",
+          "#0e3d7e",
+          "#245bab",
+          "#477fd3",
+          "#6ba5fc",
+          "#abcdfe",
+          "#e6effe"
+        ]
+      },
+      "arena-role-damage": {
+        "role": "arena",
+        "displayName": "Arena Damage Red",
+        "canonical": "#ff6a5a",
+        "tonalRamp": [
+          "#1f0000",
+          "#4b0001",
+          "#7c0303",
+          "#ae1611",
+          "#d84639",
+          "#fe7363",
+          "#ffb5aa",
+          "#fee9e5"
+        ]
+      },
+      "arena-role-support": {
+        "role": "arena",
+        "displayName": "Arena Support Green",
+        "canonical": "#6dff9d",
+        "tonalRamp": [
+          "#001004",
+          "#012d12",
+          "#014e23",
+          "#017136",
+          "#019a4c",
+          "#1bc466",
+          "#73e796",
+          "#c7ffd4"
+        ]
+      },
+      "arena-ult": {
+        "role": "arena",
+        "displayName": "Arena Ultimate Gold",
+        "canonical": "#ffc23d",
+        "tonalRamp": [
+          "#110a00",
+          "#302101",
+          "#533b02",
+          "#795701",
+          "#a47805",
+          "#d19a0b",
+          "#f5c25d",
+          "#feeccb"
+        ]
+      },
+      "arena-energy": {
+        "role": "arena",
+        "displayName": "Arena Energy Blue",
+        "canonical": "#39a0ff",
+        "tonalRamp": [
+          "#000c1c",
+          "#002546",
+          "#014174",
+          "#025fa6",
+          "#0b83df",
+          "#53a9fe",
+          "#a3cffe",
+          "#e3f0fe"
+        ]
+      },
+      "arena-danger": {
+        "role": "arena",
+        "displayName": "Arena Danger Red",
+        "canonical": "#ff4d4d",
+        "tonalRamp": [
+          "#1e0001",
+          "#4b0106",
+          "#7c0110",
+          "#b1001b",
+          "#e43037",
+          "#fe726c",
+          "#feb5ae",
+          "#fee9e7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The home masthead; same voice for the fighter page name, results title, 404 numeral and VS mark."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section heads and fighter card names."
+      },
+      "title-sm": {
+        "displayName": "Title small",
+        "purpose": "Card, skill and accordion heads."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text with tabular figures; long text capped at 62 to 68ch."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Page intros and mode-row copy, in ink-2."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Buttons and speech balloons."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Nav links, segments, tile and slab names, meta lines."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Smallest UI text: facts, role names, award values, badges."
+      }
+    },
+    "shadows": [],
+    "borders": [
+      {
+        "name": "rule",
+        "value": "3px solid var(--ink)",
+        "purpose": "Panels, cards, buttons, balloons, nav and page heads."
+      },
+      {
+        "name": "rule-thin",
+        "value": "2px solid var(--ink)",
+        "purpose": "Inputs, segments, tiles, tags, bars, inner divisions."
+      },
+      {
+        "name": "masthead-rule",
+        "value": "8px solid var(--ink)",
+        "purpose": "Under the home masthead and the lineup."
+      },
+      {
+        "name": "hairline",
+        "value": "1px solid var(--paper-3)",
+        "purpose": "Between rows in tables and stat lists."
+      },
+      {
+        "name": "dashed",
+        "value": "2px dashed var(--ink-3)",
+        "purpose": "Empty slots, empty states, disabled controls."
+      }
+    ],
+    "textures": [
+      {
+        "name": "screentone",
+        "value": "radial-gradient(circle, color-mix(in srgb, var(--c) 82%, var(--ink)) 32%, transparent 36%) 0 0 / 7px 7px, var(--paper-hi)",
+        "purpose": "A fighter's stage; --c is the fighter's colour. 8px dots on the versus splash."
+      },
+      {
+        "name": "focus-lines",
+        "value": "repeating-conic-gradient(from 0deg at 50% 62%, transparent 0deg 4deg, var(--paper-hi) 4deg 5.2deg)",
+        "purpose": "Speed lines over the hero panel: home cover, fighter detail stage, versus splash."
+      },
+      {
+        "name": "cover-tone",
+        "value": "var(--focus-lines), radial-gradient(circle, var(--ink) 30%, transparent 34%) 0 0 / 8px 8px, var(--yellow)",
+        "purpose": "The home cover panel ground, the same for every cover fighter."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-change",
+        "value": "150ms ease-out",
+        "purpose": "Background and colour transitions on buttons, tiles, chapters, mode rows, cards."
+      },
+      {
+        "name": "press",
+        "value": "translateY(2px)",
+        "purpose": "Button :active."
+      },
+      {
+        "name": "accordion",
+        "value": "220ms height and opacity (framer-motion)",
+        "purpose": "How to play sections opening and closing."
+      },
+      {
+        "name": "vs-panels-in",
+        "value": "260ms cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Versus splash panels sliding in from each side."
+      },
+      {
+        "name": "vs-slam",
+        "value": "220ms cubic-bezier(0.2, 0.8, 0.2, 1), 260ms delay; then 200ms steps(3) shake",
+        "purpose": "The VS mark landing."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation: none; transition: none",
+        "purpose": "All motion off under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "small",
+        "value": "720px"
+      },
+      {
+        "name": "tablet",
+        "value": "980px"
+      },
+      {
+        "name": "laptop",
+        "value": "1100px"
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Dela Gothic One",
+        "weight": "400",
+        "files": [
+          "public/fonts/dela-gothic-one-400-latin.woff2",
+          "public/fonts/dela-gothic-one-400-latin-ext.woff2"
+        ]
+      },
+      {
+        "family": "Archivo",
+        "weight": "100 900",
+        "files": [
+          "public/fonts/archivo-latin.woff2",
+          "public/fonts/archivo-latin-ext.woff2"
+        ]
+      }
+    ],
+    "themes": {
+      "light": "only",
+      "dark": "removed"
+    },
+    "issue": {
+      "issueNumber": "src/ui/info.ts issueNumber(): calendar week number, printed as No.N in the masthead.",
+      "coverFighter": "src/ui/info.ts coverFighter(): roster[floor(epoch ms / week) mod roster length]."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on a page: start a fight, confirm a pick.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Start a duel</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: var(--s2); padding: 12px 22px; font-family: var(--font); font-weight: 800; font-size: 19px; line-height: 1.1; border: var(--rule); border-radius: 0; cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out; } .ds-btn-primary { background: var(--red); color: var(--paper-hi); } .ds-btn-primary:hover { background: var(--ink); } .ds-btn:active { transform: translateY(2px); } .ds-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }"
+    },
+    {
+      "name": "Plain Button",
+      "kind": "button",
+      "refersTo": "button-plain",
+      "description": "Secondary actions beside a primary button.",
+      "html": "<button class=\"ds-btn-plain\">Pick a fighter</button>",
+      "css": ".ds-btn-plain { display: inline-flex; align-items: center; padding: 12px 22px; font-family: var(--font); font-weight: 800; font-size: 19px; line-height: 1.1; background: var(--paper-hi); color: var(--ink); border: var(--rule); border-radius: 0; cursor: pointer; transition: background-color 150ms ease-out; } .ds-btn-plain:hover { background: var(--yellow); } .ds-btn-plain:active { transform: translateY(2px); } .ds-btn-plain:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; } .ds-btn-plain:disabled { cursor: not-allowed; background: var(--paper-2); color: var(--ink-2); border-style: dashed; border-color: var(--ink-3); }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Search and filter fields on select screens and the roster.",
+      "html": "<input class=\"ds-input\" placeholder=\"Search fighters\">",
+      "css": ".ds-input { min-width: 220px; padding: 10px 12px; font-family: var(--font); font-size: 17px; font-weight: 500; color: var(--ink); background: var(--paper-hi); border: var(--rule-thin); border-radius: 0; caret-color: var(--red); } .ds-input::placeholder { color: var(--ink-2); } .ds-input:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "seg-button",
+      "description": "Mutually exclusive options inside one inked frame.",
+      "html": "<div class=\"ds-seg\"><button class=\"on\">Simple</button><button>Full</button><button>Lore</button></div>",
+      "css": ".ds-seg { display: inline-flex; border: var(--rule-thin); background: var(--paper-hi); } .ds-seg button { padding: 9px 14px; font-family: var(--font); font-weight: 700; font-size: 15px; line-height: 1.1; color: var(--ink); background: transparent; border: 0; border-left: var(--rule-thin); cursor: pointer; } .ds-seg button:first-child { border-left: 0; } .ds-seg button:hover { background: var(--yellow); } .ds-seg button.on { background: var(--ink); color: var(--paper); } .ds-seg button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }"
+    },
+    {
+      "name": "Running Header",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky site nav: red brand, issue line, ink-boxed links.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\">Battle Arena</a><span class=\"ds-issue\">No.50</span><span class=\"ds-links\"><a class=\"on\" href=\"#\">Play</a><a href=\"#\">Roster</a><a href=\"#\">How to play</a></span></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s5); background: var(--paper); border-bottom: var(--rule); font-family: var(--font); } .ds-brand { font-family: var(--display); font-size: 24px; line-height: 1; color: var(--red); text-decoration: none; } .ds-issue { font-weight: 700; font-size: 13px; color: var(--ink-2); } .ds-links { display: flex; gap: var(--s1); margin-left: auto; } .ds-links a { padding: 6px 12px; font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; border: 2px solid transparent; } .ds-links a:hover { border-color: var(--ink); } .ds-links a.on { background: var(--ink); color: var(--paper); } .ds-links a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Skill kinds and fighter traits, bordered in the tag colour.",
+      "html": "<span class=\"ds-tag\">Ultimate</span> <span class=\"ds-tag\" style=\"--tag: var(--red)\">Damage</span>",
+      "css": ".ds-tag { --tag: var(--ink); display: inline-block; padding: 3px 7px; font-family: var(--font); font-weight: 800; font-size: 12px; line-height: 1.1; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tag); border: 2px solid var(--tag); background: var(--paper-hi); }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "The manga panel: bright paper inside a 3px ink rule, square, no shadow.",
+      "html": "<div class=\"ds-panel\"><h3>Sharingan</h3><p>15% chance to evade each incoming attack.</p></div>",
+      "css": ".ds-panel { padding: var(--s5); background: var(--paper-hi); color: var(--ink); border: var(--rule); font-family: var(--font); } .ds-panel h3 { margin: 0 0 var(--s3); font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.05; } .ds-panel p { margin: 0; font-size: 17px; line-height: 1.5; }"
+    },
+    {
+      "name": "Fighter Tile",
+      "kind": "custom",
+      "refersTo": "tile",
+      "description": "Roster picker cell; selection changes the paper, not the border colour.",
+      "html": "<div style=\"display:flex;gap:10px\"><button class=\"ds-tile\">Naruto<small>Support</small></button><button class=\"ds-tile selected\">Sasuke<small>Tank</small></button><button class=\"ds-tile rival\">Gojo<small>Support</small></button></div>",
+      "css": ".ds-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 110px; padding: 10px 6px 8px; font-family: var(--font); font-weight: 800; font-size: 17px; line-height: 1.1; color: var(--ink); background: var(--paper-hi); border: var(--rule-thin); border-radius: 0; cursor: pointer; transition: background-color 150ms ease-out; } .ds-tile small { font-weight: 700; font-size: 13px; } .ds-tile:hover { background: var(--paper-2); } .ds-tile.selected { background: var(--yellow); border-width: 3px; padding: 9px 5px 7px; } .ds-tile.rival { background: var(--pink); } .ds-tile:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }"
+    },
+    {
+      "name": "Fighter Stage",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Screentone in the fighter's own colour behind their sprite.",
+      "html": "<div class=\"ds-stage\" style=\"--c: #ff8a1f\"><span class=\"ds-stage-name\">Naruto</span></div>",
+      "css": ".ds-stage { --c: #ff8a1f; display: grid; place-items: end center; min-height: 196px; padding-bottom: var(--s3); background: radial-gradient(circle, color-mix(in srgb, var(--c) 82%, var(--ink)) 32%, transparent 36%) 0 0 / 7px 7px, var(--paper-hi); border: var(--rule); } .ds-stage-name { padding: 3px 8px; font-family: var(--font); font-weight: 800; font-size: 15px; background: var(--ink); color: var(--paper); }"
+    },
+    {
+      "name": "Speech Balloon",
+      "kind": "custom",
+      "refersTo": "balloon",
+      "description": "A fighter's voice line, in the manga's own balloon shape.",
+      "html": "<p class=\"ds-balloon\">I&#39;m not losing to you!</p>",
+      "css": ".ds-balloon { position: relative; margin: 0 0 24px; padding: 18px 26px; max-width: 300px; font-family: var(--font); font-weight: 800; font-size: 19px; line-height: 1.3; color: var(--ink); background: var(--paper-hi); border: var(--rule); border-radius: 50%; text-align: center; } .ds-balloon::after { content: ''; position: absolute; left: 28%; bottom: -22px; width: 26px; height: 26px; background: var(--paper-hi); border-right: var(--rule); border-bottom: var(--rule); transform: skewX(30deg) rotate(30deg); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Weekly Shonen Issue",
+    "overview": "Every screen is a page of this week's issue of a weekly shonen anthology. The ground is newsprint, everything is drawn in black ink, and content sits in manga panels: ink borders, paper gutters between them, square corners, no shadows. Whole regions are printed on coloured section paper (yellow, pink) the way an anthology marks its sections, and masthead red is the issue's own voice. A fighter's stage is screentone dots in that fighter's colour, and speed lines (focus lines) mark the panel the eye should land on first.\n\nThe world is still print. Pages do not lift, glow or fade on hover; a panel changes the paper it is printed on (paper to yellow, paper to ink). The one piece of real motion is the versus splash, where two panels slam together and the VS mark lands with a shake. Fighters are the content: sprites and kits lead, the page frames them.\n\nThere is one theme, light paper (`color-scheme: light`). The earlier dark theme was removed with the redesign. The issue changes every week: `issueNumber()` in `src/ui/info.ts` prints the calendar week as \"No.N\" in the masthead, and `coverFighter()` rotates the cover fighter through the roster once per seven-day epoch week. The two are computed separately and need not turn over on the same day. Hovering or focusing a chapter in the home contents puts that mode's fighter on the cover.",
+    "keyCharacteristics": [
+      "Newsprint paper ground, black ink text and borders, masthead red.",
+      "Manga panels: 3px ink rule, 14px paper gutter, square corners, no box shadows.",
+      "Section paper fills whole regions: yellow for selection and winners, pink for the rival side and the contents column.",
+      "Screentone dots in each fighter's own colour on their stage; focus lines behind the hero panel.",
+      "Dela Gothic One for mastheads and headings, Archivo for everything else, tabular figures throughout.",
+      "Speech balloons carry fighters' voice lines.",
+      "Fonts self-hosted from `public/fonts` (WOFF2, latin and latin-ext subsets); no font CDN."
+    ],
+    "rules": [
+      {
+        "name": "The Section Paper Rule",
+        "body": "Colour fills a whole region, never a sliver. Selection, winners and the active side change the paper the panel is printed on; they do not add a coloured border, glow or badge to an otherwise plain panel.",
+        "section": "colors"
+      },
+      {
+        "name": "The Same Meaning Rule",
+        "body": "Blue is always the player, red always the foe; tank blue, damage red, support green. On the arena floor the meaning keeps its hue and moves to the ARENA_COLORS variant.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lettering Rule",
+        "body": "Dela Gothic One sets titles, names and big numbers only (masthead, headings, fighter names, skill keys, scores, VS). It never sets a sentence, a button label in a normal button, or a table.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "The body carries `font-variant-numeric: tabular-nums`; headings switch it off. Stats, timers and scores line up.",
+        "section": "typography"
+      },
+      {
+        "name": "The Printed Page Rule",
+        "body": "Nothing floats. A panel is distinguished by its border and its paper, never by a shadow, blur or glow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** draw every panel with the 3px ink rule and separate panels with the 14px paper gutter.",
+      "**Do** show state by changing the panel's paper: yellow for selected, active and winning; pink for the rival; ink for the current nav item or segment.",
+      "**Do** stand every fighter on screentone in their own colour, passed in as `--c` or `--accent`.",
+      "**Do** set voice lines in a speech balloon.",
+      "**Do** keep blue for the player and red for the foe everywhere, and switch to ARENA_COLORS for marks over the arena floor.",
+      "**Do** limit transitions to background and colour at 150ms ease-out; keep big motion to the versus splash; honour `prefers-reduced-motion` (all animation and transition off).",
+      "**Do** load fonts from `public/fonts`."
+    ],
+    "donts": [
+      "**Don't** add box shadows, blur or glow to anything; the page is flat print.",
+      "**Don't** round corners on panels, buttons, inputs, tiles or plates; only balloons, the placeholder disc and the spinner are round.",
+      "**Don't** add a dark theme; the issue is printed on paper.",
+      "**Don't** set sentences or table text in Dela Gothic One.",
+      "**Don't** use ink on the arena floor or effects, where it disappears; use the ARENA_COLORS variant."
+    ]
+  }
+}

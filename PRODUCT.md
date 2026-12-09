@@ -45,7 +45,7 @@ Team mode is a fully AI fight where the player's decisions are the draft and the
   a placeholder disc. FX sprites per skill, generic effect otherwise.
 - Roster (13): Naruto, Sasuke, Goku, Vegeta, Gojo, Tanjiro, Sukuna, Nezuko, Sakura, Broly,
   Erwin, Lelouch, Naofumi. Roles: tank, damage, support, hybrids allowed.
-- Light and dark theme exist today; keeping both is not required.
+- One light paper theme. The dark theme was removed in the Weekly Shonen redesign.
 
 ## Brand Commitments
 
