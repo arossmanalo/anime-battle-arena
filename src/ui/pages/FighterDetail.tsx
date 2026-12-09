@@ -115,8 +115,8 @@ export function FighterDetail() {
           </div>
         </div>
         <div className="detail-info">
-          <div className="series">{def.series}</div>
           <h1>{def.name}</h1>
+          <div className="series">{def.series}</div>
           <div className="chips">
             <Tag label={ROLE_META[role].label} color={ROLE_META[role].color} />
             <Tag label={AI_LABEL[def.aiProfile]} color="var(--muted)" />
@@ -182,13 +182,11 @@ export function FighterDetail() {
 
       <section className="section two">
         <div className="card">
-          <div className="label">Passive</div>
-          <h3>{passive.name}</h3>
+          <h3>Passive: {passive.name}</h3>
           <p>{passive.description}</p>
         </div>
         <div className="card">
-          <div className="label">Default attack</div>
-          <h3>{attack.name}</h3>
+          <h3>Default attack: {attack.name}</h3>
           <p>
             {attack.style === 'melee' ? 'Melee' : 'Ranged'} combo of {attack.combo}. {attack.damage} damage per hit, range {attack.range}, one hit every {attack.cooldown}s.
           </p>

@@ -86,6 +86,12 @@ export function Home() {
 
         <nav className="contents" aria-label="Modes" onMouseLeave={() => setChapter(undefined)}>
           <h2>In this issue</h2>
+          <div className="contents-start">
+            <Button to={`/duel?player=${cover.id}`}>Fight as {cover.name}</Button>
+            <Button to="/duel" variant="plain">
+              Pick a fighter
+            </Button>
+          </div>
           <ol>
             {CHAPTERS.map((c) => (
               <li key={c.to}>
@@ -97,12 +103,6 @@ export function Home() {
               </li>
             ))}
           </ol>
-          <div className="contents-start">
-            <Button to={`/duel?player=${cover.id}`}>Fight as {cover.name}</Button>
-            <Button to="/duel" variant="plain">
-              Pick a fighter
-            </Button>
-          </div>
         </nav>
       </div>
 
